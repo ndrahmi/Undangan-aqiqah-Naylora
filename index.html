@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id" class="locked">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Undangan Aqiqah</title>
+
+    <!-- FONT POPPINS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* PENGATURAN DASAR */
+        html.locked,
+        body.locked {
+            height: 100%;
+            overflow: hidden;
+            touch-action: none;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-snap-type: y mandatory;
+        }
+
+        body {
+            width: 100%;
+            overflow-x: hidden;
+            font-family: 'Poppins', sans-serif;
+            background: #fff6f7;
+        }
+
+        /* SECTION / HALAMAN */
+        .section {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            height: 100svh;
+            overflow: hidden;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff6f7;
+
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+        }
+
+        /* BINGKAI UTAMA: MENGUNCI VIDEO & TOMBOL AGAR TIDAK BERGESER */
+        .invite-frame {
+            position: relative;
+            height: 100%;
+            aspect-ratio: 9 / 16; /* ubah jika resolusi export 1.mp4-4.mp4 bukan 9:16 */
+            max-width: 100vw;
+            max-height: 100%;
+            overflow: hidden;
+        }
+
+        /* VIDEO BACKGROUND */
+        .video-background {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            z-index: 0;
+        }
+
+        /* TOMBOL BUKA UNDANGAN (DI ATAS AMPLOP) */
+        .open-button {
+            position: absolute;
+            left: 50%;
+            top: 89.5%; /* geser 72%-78% jika ingin lebih pas di atas/bawah segel */
+            transform: translate(-50%, -50%);
+            z-index: 10;
+
+            padding: 6px 22px;
+            background: rgba(255, 255, 255, 0.96);
+            color: #a51f45;
+
+            border: 0;
+            border-radius: 18px;
+
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        /* TOMBOL LIHAT LOKASI */
+        .map-button {
+            position: absolute;
+            left: 50%;
+            bottom: 20%;
+            transform: translateX(-50%);
+            z-index: 10;
+
+            padding: 8px 22px;
+            background: #a51f45;
+            color: #fefefe;
+
+            border: none;
+            border-radius: 20px;
+            text-decoration: none;
+
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+
+            white-space: nowrap;
+        }
+
+        /* TOMBOL MUSIK */
+        .music-button {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            width: 45px;
+            height: 45px;
+            z-index: 100;
+
+            background: rgba(255, 255, 255, 0.94);
+            color: #a51f45;
+            border: 1px solid rgba(165, 31, 69, 0.15);
+            border-radius: 50%;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        /* RESPONSIVE HP */
+        @media screen and (max-width: 480px) {
+            .invite-frame {
+                width: 100%;
+                height: 100%;
+                aspect-ratio: auto;
+            }
+
+            .open-button {
+                font-size: 14px;
+                padding: 6px 20px;
+            }
+
+            .map-button {
+                font-size: 15px;
+                padding: 8px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body class="locked">
+
+    <!-- MUSIK BACKGROUND -->
+    <audio id="backgroundMusic" loop preload="metadata">
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- SECTION 1: COVER -->
+    <section class="section" id="cover">
+        <div class="invite-frame">
+            <video class="video-background" autoplay muted loop playsinline preload="auto">
+                <source src="1.mp4" type="video/mp4">
+            </video>
+
+            <button class="open-button" type="button" onclick="openInvitation()">
+                Buka Undangan
+            </button>
+        </div>
+    </section>
+
+    <!-- SECTION 2: HOME -->
+    <section class="section" id="home">
+        <div class="invite-frame">
+            <video class="video-background" autoplay muted loop playsinline preload="metadata">
+                <source src="2.mp4" type="video/mp4">
+            </video>
+        </div>
+    </section>
+
+    <!-- SECTION 3: TIME & LOCATION -->
+    <section class="section" id="time-location">
+        <div class="invite-frame">
+            <video class="video-background" autoplay muted loop playsinline preload="metadata">
+                <source src="3.mp4" type="video/mp4">
+            </video>
+
+            <a href="https://www.google.com/maps/place/Nasi+Kuning+ROHANA/@-5.189106,119.4215197,19.75z/data=!4m6!3m5!1s0x2dbee358f7c8c8a9:0x84bcdb052793a9b1!8m2!3d-5.1889585!4d119.4213918!16s%2Fg%2F11hdsyn6kd"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="map-button">
+                Lihat Lokasi
+            </a>
+        </div>
+    </section>
+
+    <!-- SECTION 4: GALLERY -->
+    <section class="section" id="gallery">
+        <div class="invite-frame">
+            <video class="video-background" autoplay muted loop playsinline preload="metadata">
+                <source src="4.mp4" type="video/mp4">
+            </video>
+        </div>
+    </section>
+
+    <!-- TOMBOL PLAY / PAUSE MUSIK -->
+    <button class="music-button" id="musicButton" type="button" onclick="toggleMusic()" aria-label="Putar atau jeda musik">
+        ▶
+    </button>
+
+    <script>
+        function openInvitation() {
+            const music = document.getElementById("backgroundMusic");
+            const button = document.getElementById("musicButton");
+
+            document.documentElement.classList.remove("locked");
+            document.body.classList.remove("locked");
+
+            music.play().then(() => {
+                button.textContent = "⏸";
+            }).catch(() => {
+                button.textContent = "▶";
+            });
+
+            document.getElementById("home").scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+
+        function toggleMusic() {
+            const music = document.getElementById("backgroundMusic");
+            const button = document.getElementById("musicButton");
+
+            if (music.paused) {
+                music.play().then(() => {
+                    button.textContent = "⏸";
+                }).catch(() => {
+                    button.textContent = "▶";
+                });
+            } else {
+                music.pause();
+                button.textContent = "▶";
+            }
+        }
+    </script>
+
+</body>
+</html>
