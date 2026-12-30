@@ -58,7 +58,6 @@
             scroll-snap-stop: always;
         }
 
-        /* Bingkai 9:16 seragam di desktop & semua ukuran HP */
         .invite-frame {
             position: relative;
             width: min(100vw, calc(100dvh * 9 / 16));
@@ -68,23 +67,56 @@
         }
 
         .video-background {
+            position: relative;
+            z-index: 1;
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
-            z-index: 0;
         }
 
-        /* TOMBOL BUKA UNDANGAN: jangkar dari bawah bingkai */
+        /* KOTAK NAMA TAMU DI ATAS TOMBOL BUKA UNDANGAN */
+        .guest-box {
+            position: absolute;
+            left: 50%;
+            bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+            transform: translateX(-50%);
+            z-index: 25;
+
+            width: min(76%, 270px);
+            padding: 6px 14px;
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(165, 31, 69, 0.22);
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(165, 31, 69, 0.14);
+        }
+
+        .guest-label {
+            font-size: clamp(9.5px, 2.5vw, 10.5px);
+            color: #7a4b58;
+            line-height: 1.2;
+        }
+
+        .guest-name {
+            font-size: clamp(13px, 3.6vw, 14.5px);
+            font-weight: 600;
+            color: #a51f45;
+            line-height: 1.25;
+            margin-top: 2px;
+            word-wrap: break-word;
+        }
+
+        /* TOMBOL BUKA UNDANGAN */
         .open-button {
             position: absolute;
             left: 50%;
-            bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+            bottom: calc(18px + env(safe-area-inset-bottom, 0px));
             transform: translateX(-50%);
-            z-index: 10;
+            z-index: 20;
 
-            padding: 8px 24px;
-            background: rgba(255, 255, 255, 0.96);
+            padding: 7px 22px;
+            background: rgba(255, 255, 255, 0.97);
             color: #a51f45;
 
             border: 0;
@@ -96,46 +128,16 @@
 
             cursor: pointer;
             white-space: nowrap;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
         }
 
-        /* KOTAK NAMA TAMU: otomatis duduk tepat di atas tombol */
-        .guest-box {
-            position: absolute;
-            left: 50%;
-            bottom: calc(82px + env(safe-area-inset-bottom, 0px));
-            transform: translateX(-50%);
-            z-index: 10;
-
-            width: min(84%, 310px);
-            padding: 8px 14px;
-            background: rgba(255, 255, 255, 0.92);
-            border: 1px solid rgba(165, 31, 69, 0.16);
-            border-radius: 14px;
-            text-align: center;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-        }
-
-        .guest-label {
-            font-size: clamp(10px, 2.7vw, 11px);
-            color: #7a4b58;
-            margin-bottom: 2px;
-        }
-
-        .guest-name {
-            font-size: clamp(13px, 3.8vw, 15px);
-            font-weight: 600;
-            color: #a51f45;
-            line-height: 1.3;
-            word-wrap: break-word;
-        }
-
+        /* TOMBOL LIHAT LOKASI */
         .map-button {
             position: absolute;
             left: 50%;
             bottom: calc(18% + env(safe-area-inset-bottom, 0px));
             transform: translateX(-50%);
-            z-index: 10;
+            z-index: 20;
 
             padding: 8px 22px;
             background: #a51f45;
@@ -151,6 +153,7 @@
             white-space: nowrap;
         }
 
+        /* TOMBOL MUSIK */
         .music-button {
             position: fixed;
             right: calc(16px + env(safe-area-inset-right, 0px));
@@ -169,16 +172,15 @@
             font-size: 18px;
         }
 
-        /* Layar sangat pendek (mis. HP kecil / landscape) */
         @media (max-height: 620px) {
             .open-button {
-                bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+                bottom: calc(12px + env(safe-area-inset-bottom, 0px));
                 padding: 6px 18px;
             }
 
             .guest-box {
-                bottom: calc(60px + env(safe-area-inset-bottom, 0px));
-                padding: 6px 12px;
+                bottom: calc(52px + env(safe-area-inset-bottom, 0px));
+                padding: 5px 12px;
             }
         }
     </style>
@@ -186,6 +188,7 @@
 
 <body class="locked">
 
+    <!-- MUSIK BACKGROUND -->
     <audio id="backgroundMusic" loop preload="metadata">
         <source src="music.mp3" type="audio/mpeg">
     </audio>
@@ -242,6 +245,7 @@
         </div>
     </section>
 
+    <!-- TOMBOL MUSIK -->
     <button class="music-button" id="musicButton" type="button" onclick="toggleMusic()" aria-label="Putar atau jeda musik">
         ▶
     </button>
