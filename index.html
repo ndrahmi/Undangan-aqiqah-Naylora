@@ -75,47 +75,47 @@
             display: block;
         }
 
-        /* KOTAK NAMA TAMU DI ATAS TOMBOL BUKA UNDANGAN */
+        /* KOTAK NAMA TAMU: posisinya mengikuti screenshot (di atas tombol, tidak nutup segel) */
         .guest-box {
             position: absolute;
             left: 50%;
-            bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+            bottom: 17.5%;
             transform: translateX(-50%);
             z-index: 25;
 
-            width: min(76%, 270px);
-            padding: 6px 14px;
-            background: rgba(255, 255, 255, 0.95);
-            border: 1px solid rgba(165, 31, 69, 0.22);
-            border-radius: 14px;
+            width: min(74%, 260px);
+            padding: 5px 12px;
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid rgba(165, 31, 69, 0.18);
+            border-radius: 12px;
             text-align: center;
-            box-shadow: 0 4px 14px rgba(165, 31, 69, 0.14);
+            box-shadow: 0 3px 10px rgba(165, 31, 69, 0.12);
         }
 
         .guest-label {
-            font-size: clamp(9.5px, 2.5vw, 10.5px);
+            font-size: clamp(9px, 2.3vw, 10px);
             color: #7a4b58;
             line-height: 1.2;
         }
 
         .guest-name {
-            font-size: clamp(13px, 3.6vw, 14.5px);
+            font-size: clamp(12.5px, 3.3vw, 14px);
             font-weight: 600;
             color: #a51f45;
             line-height: 1.25;
-            margin-top: 2px;
+            margin-top: 1px;
             word-wrap: break-word;
         }
 
-        /* TOMBOL BUKA UNDANGAN */
+        /* TOMBOL BUKA UNDANGAN: di bawah amplop seperti screenshot */
         .open-button {
             position: absolute;
             left: 50%;
-            bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+            bottom: 9.5%;
             transform: translateX(-50%);
             z-index: 20;
 
-            padding: 7px 22px;
+            padding: 6px 22px;
             background: rgba(255, 255, 255, 0.97);
             color: #a51f45;
 
@@ -123,7 +123,7 @@
             border-radius: 18px;
 
             font-family: 'Poppins', sans-serif;
-            font-size: clamp(13px, 3.5vw, 14px);
+            font-size: clamp(13px, 3.4vw, 14px);
             font-weight: 500;
 
             cursor: pointer;
@@ -135,7 +135,7 @@
         .map-button {
             position: absolute;
             left: 50%;
-            bottom: calc(18% + env(safe-area-inset-bottom, 0px));
+            bottom: 20%;
             transform: translateX(-50%);
             z-index: 20;
 
@@ -174,13 +174,13 @@
 
         @media (max-height: 620px) {
             .open-button {
-                bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-                padding: 6px 18px;
+                bottom: 8%;
+                padding: 5px 18px;
             }
 
             .guest-box {
-                bottom: calc(52px + env(safe-area-inset-bottom, 0px));
-                padding: 5px 12px;
+                bottom: 17%;
+                padding: 4px 10px;
             }
         }
     </style>
