@@ -2,13 +2,11 @@
 <html lang="id" class="locked">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
     <title>Undangan Aqiqah Naylora</title>
     <meta property="og:title" content="Undangan Aqiqah Naylora" />
-
     <meta property="og:description" content="Turut mengundang Bapak/Ibu/Saudara/i pada tasyakuran aqiqah putri kami, Naylora." />
-
     <meta property="og:image" content="https://ndrahmi.github.io/Undangan-aqiqah-Naylora/assets/preview.jpg" />
     <meta property="og:type" content="website" />
 
@@ -18,7 +16,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 
     <style>
-        /* PENGATURAN DASAR */
         html.locked,
         body.locked {
             height: 100%;
@@ -44,12 +41,12 @@
             background: #fff6f7;
         }
 
-        /* SECTION / HALAMAN */
         .section {
             position: relative;
             width: 100%;
             height: 100vh;
             height: 100svh;
+            height: 100dvh;
             overflow: hidden;
 
             display: flex;
@@ -61,17 +58,15 @@
             scroll-snap-stop: always;
         }
 
-        /* BINGKAI UTAMA: MENGUNCI VIDEO & TOMBOL AGAR TIDAK BERGESER */
+        /* Bingkai 9:16 seragam di desktop & semua ukuran HP */
         .invite-frame {
             position: relative;
-            height: 100%;
-            aspect-ratio: 9 / 16; /* ubah jika resolusi export 1.mp4-4.mp4 bukan 9:16 */
-            max-width: 100vw;
-            max-height: 100%;
+            width: min(100vw, calc(100dvh * 9 / 16));
+            aspect-ratio: 9 / 16;
+            max-height: 100dvh;
             overflow: hidden;
         }
 
-        /* VIDEO BACKGROUND */
         .video-background {
             width: 100%;
             height: 100%;
@@ -80,47 +75,15 @@
             z-index: 0;
         }
 
-        /* KOTAK NAMA TAMU (DI ATAS TOMBOL BUKA UNDANGAN) */
-        .guest-box {
-            position: absolute;
-            left: 50%;
-            top: 69%; /* geser naik/turun sesuai posisi amplop di 1.mp4 */
-            transform: translate(-50%, -50%);
-            z-index: 10;
-
-            width: 82%;
-            max-width: 300px;
-            padding: 8px 14px;
-            background: none;
-            border: none;
-            border-radius: 14px;
-            text-align: center;
-            box-shadow: none;
-        }
-
-        .guest-label {
-            font-size: 11px;
-            color: #000000;
-            margin-bottom: 2px;
-        }
-
-        .guest-name {
-            font-size: 15px;
-            font-weight: 600;
-            color: #a51f45;
-            line-height: 1.3;
-            word-wrap: break-word;
-        }
-
-        /* TOMBOL BUKA UNDANGAN (DI ATAS AMPLOP) */
+        /* TOMBOL BUKA UNDANGAN: jangkar dari bawah bingkai */
         .open-button {
             position: absolute;
             left: 50%;
-            top: 89.5%; /* geser 72%-78% jika ingin lebih pas di atas/bawah segel */
-            transform: translate(-50%, -50%);
+            bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+            transform: translateX(-50%);
             z-index: 10;
 
-            padding: 6px 22px;
+            padding: 8px 24px;
             background: rgba(255, 255, 255, 0.96);
             color: #a51f45;
 
@@ -128,18 +91,49 @@
             border-radius: 18px;
 
             font-family: 'Poppins', sans-serif;
-            font-size: 14px;
+            font-size: clamp(13px, 3.5vw, 14px);
             font-weight: 500;
 
             cursor: pointer;
             white-space: nowrap;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
         }
 
-        /* TOMBOL LIHAT LOKASI */
+        /* KOTAK NAMA TAMU: otomatis duduk tepat di atas tombol */
+        .guest-box {
+            position: absolute;
+            left: 50%;
+            bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+            transform: translateX(-50%);
+            z-index: 10;
+
+            width: min(84%, 310px);
+            padding: 8px 14px;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(165, 31, 69, 0.16);
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .guest-label {
+            font-size: clamp(10px, 2.7vw, 11px);
+            color: #7a4b58;
+            margin-bottom: 2px;
+        }
+
+        .guest-name {
+            font-size: clamp(13px, 3.8vw, 15px);
+            font-weight: 600;
+            color: #a51f45;
+            line-height: 1.3;
+            word-wrap: break-word;
+        }
+
         .map-button {
             position: absolute;
             left: 50%;
-            bottom: 20%;
+            bottom: calc(18% + env(safe-area-inset-bottom, 0px));
             transform: translateX(-50%);
             z-index: 10;
 
@@ -152,19 +146,17 @@
             text-decoration: none;
 
             font-family: 'Poppins', sans-serif;
-            font-size: 16px;
+            font-size: clamp(14px, 4vw, 16px);
             font-weight: 500;
-
             white-space: nowrap;
         }
 
-        /* TOMBOL MUSIK */
         .music-button {
             position: fixed;
-            right: 20px;
-            bottom: 20px;
-            width: 45px;
-            height: 45px;
+            right: calc(16px + env(safe-area-inset-right, 0px));
+            bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+            width: 44px;
+            height: 44px;
             z-index: 100;
 
             background: rgba(255, 255, 255, 0.94);
@@ -177,31 +169,16 @@
             font-size: 18px;
         }
 
-        /* RESPONSIVE HP */
-        @media screen and (max-width: 480px) {
-            .invite-frame {
-                width: 100%;
-                height: 100%;
-                aspect-ratio: auto;
+        /* Layar sangat pendek (mis. HP kecil / landscape) */
+        @media (max-height: 620px) {
+            .open-button {
+                bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+                padding: 6px 18px;
             }
 
             .guest-box {
-                top: 80%;
-                width: 85%;
-            }
-
-            .guest-name {
-                font-size: 14px;
-            }
-
-            .open-button {
-                font-size: 14px;
-                padding: 6px 20px;
-            }
-
-            .map-button {
-                font-size: 15px;
-                padding: 8px 20px;
+                bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+                padding: 6px 12px;
             }
         }
     </style>
@@ -209,7 +186,6 @@
 
 <body class="locked">
 
-    <!-- MUSIK BACKGROUND -->
     <audio id="backgroundMusic" loop preload="metadata">
         <source src="music.mp3" type="audio/mpeg">
     </audio>
@@ -221,7 +197,6 @@
                 <source src="1.mp4" type="video/mp4">
             </video>
 
-            <!-- NAMA TAMU DINAMIS -->
             <div class="guest-box">
                 <p class="guest-label">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
                 <p class="guest-name" id="guestName">Tamu Undangan</p>
@@ -267,13 +242,11 @@
         </div>
     </section>
 
-    <!-- TOMBOL PLAY / PAUSE MUSIK -->
     <button class="music-button" id="musicButton" type="button" onclick="toggleMusic()" aria-label="Putar atau jeda musik">
         ▶
     </button>
 
     <script>
-        // AMBIL NAMA TAMU DARI PARAMETER URL (?to=Nama+Tamu)
         (function setGuestName() {
             const urlParams = new URLSearchParams(window.location.search);
             const guest = urlParams.get("to");
